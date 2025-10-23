@@ -1,0 +1,24 @@
+<!DOCTYPE HTML>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Блог сайта</title>
+    <link rel="stylesheet" href="/main.css"/>
+</head>
+<body>
+<header th:replace="blocks/header :: header"></header>
+
+<div class="container mt-5">
+    <h1>Добавлення статті</h1>
+    <form action="/add" method="post" class="blog-add-form">
+        <div class="field"><input type="text" name="title" placeholder="Заголовок"/></div>
+        <div class="field"><input type="text" name="anonse" placeholder="Анонс"/></div>
+        <div class="field"><input type="text" name="fullText" placeholder="Короткий опис"/></div>
+        <button type="submit">Додати</button>
+    </form>
+    
+
+</div>
+<footer th:replace="blocks/footer :: footer"></footer>
+</body>
+</html>

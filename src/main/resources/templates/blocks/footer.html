@@ -1,0 +1,7 @@
+<div th:fragment="footer">
+    <footer class="site-footer" role="contentinfo">
+        <div class="container">
+            <div>© <span th:text="${#dates.format(#dates.createNow(), 'yyyy')}">2025</span> Svitanok</div>
+            <div style="margin-left:auto;color:var(--muted)">Мова: українська</div>
+        </div>
+    </footer>

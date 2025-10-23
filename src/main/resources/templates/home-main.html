@@ -1,0 +1,44 @@
+<!DOCTYPE HTML>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Блог сайта</title>
+    <link rel="stylesheet" th:href="@{/main.css}"/>
+</head>
+<body>
+<header th:replace="blocks/header :: header"></header>
+
+<div class="container mt-5">
+    <h1>Блог сайта</h1>
+    
+    <div th:if="${#lists.isEmpty(posts)}">
+        <p>Новин поки немає.</p>
+    </div>
+
+    <div th:if="${!#lists.isEmpty(posts)}">
+        <table class="posts-table">
+            <thead>
+                <tr>
+                    <th>Заголовок</th>
+                    <th>Анонс</th>
+                    <th>Текст</th>
+                    <th>Перегляди</th>
+                    <th>Деталі</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="p : ${posts}">
+                    <td th:text="${p.title}"></td>
+                    <td th:text="${p.anonse}"></td>
+                    <td th:text="${p.fullText}"></td>
+                    <td th:text="${p.views}"></td>
+                    <td><a th:href="@{/blog/{id}(id=${p.id})}">Детальніше</a></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<footer th:replace="blocks/footer :: footer"></footer>
+</body>
+</html>
